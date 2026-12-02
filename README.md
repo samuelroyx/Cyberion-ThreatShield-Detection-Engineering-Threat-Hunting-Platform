@@ -1,151 +1,69 @@
-# Cyberion ThreatShield
+# Cyberion ThreatShield (`CDL-DET-V2`)
 
-[![Validation](https://github.com/samuelroyx/Cyberion-ThreatShield/actions/workflows/ci.yml/badge.svg)](https://github.com/Rugved-24/Cyberion-ThreatShield/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Sigma](https://img.shields.io/badge/Sigma-17%20validated%20rules-6F42C1)
-![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-21%20techniques-E34F26)
-![Security review](https://img.shields.io/badge/security%20controls-9%2F9%20passing-2EA44F)
+A detection engineering, MITRE ATT&CK coverage assessment, threat hunting, rule tuning, IOC tracking, and incident investigation portfolio built for the **Cyberion Defense Labs** engagement (`CDL-DET-V2`). Rather than operating as a live SIEM or automated response platform, this repository focuses on evidence-backed detection content, analytical rigor, reproducible validation outputs, and a local read-only Streamlit review layer over static project artifacts.
 
-**Evidence-driven detection engineering that proves what a rule can detect—and
-reports what it cannot.**
+---
 
-Cyberion ThreatShield is an end-to-end blue-team research project that turns
-public Windows telemetry into reproducible Sigma validation, ATT&CK coverage,
-threat hunts, incident reconstructions, IOC research and response playbooks. It
-is designed around defensible evidence rather than inflated rule counts.
+## Executive Summary & Key Outputs
 
-![Cyberion ThreatShield dashboard overview](docs/screenshots/01-overview.png)
+* **Detection Rules:** 17 Sigma rules authored across Windows host/auth/file-share telemetry and correlation logic, with **17/17** passing automated validation checks and **15/17** producing telemetry matches.
+* **MITRE ATT&CK Coverage (21 Assessed Techniques):** **1 Covered** (`4.76%`), **12 Partially Covered** (`57.14%`), and **8 Not Covered** (`38.10%`), highlighting clear visibility gaps across several attacker behaviors.
+* **Threat Hunting:** **2 structured hunts** (`HUNT-001` and `HUNT-002`)—confirming lateral remote service execution between `WORKSTATION5` and `WORKSTATION6`, while documenting `HUNT-002` (web-protocol C2 from encoded PowerShell) as *inconclusive* where telemetry was incomplete.
+* **Incident Investigations:** **2 confirmed True Positive cases** (`INC-001` on `WORKSTATION6` covering service-installed concealed PowerShell and discovery; `INC-002` on `WORKSTATION5` covering script-host spawning interactive PowerShell and security/service discovery).
+* **Rule Tuning & Precision:** **3 documented tuning passes** (`CT-012`, `CT-013`, `CT-014`) evaluating before-and-after benign vs. attack matches alongside explicit trade-off notes.
+* **IOC Inventory:** **22 IOC records** across **10 indicator types** (`ipv4`, `hostname`, `url_path`, `account`, `network_endpoint`, `http_cookie`, `rc4_key`, `user_agent`, `service_name`, `service_image_path`) and **4 confidence labels**.
 
-## Why this project stands out
+---
 
-Many detection repositories stop after a rule parses successfully. ThreatShield
-goes further: each coverage claim is tied to a telemetry replay, traceable event
-evidence and a measured benign comparison. Negative results remain visible, raw
-input integrity is enforced with SHA-256, and reporting is regenerated from the
-same evidence used by the test harness.
+## Visual Walkthrough of Project Outputs
 
-| Typical rule repository | Cyberion ThreatShield |
-| --- | --- |
-| Syntax validation | Syntax plus replay against real attack telemetry |
-| Counts rules as coverage | Separates rule PASS from empirical ATT&CK coverage |
-| Gaps are easy to hide | Covered, Partial and Not Covered are reported explicitly |
-| Manual screenshots and claims | Generated evidence, matrices and status reports |
-| Unclear data provenance | Pinned sources, byte counts and SHA-256 verification |
-| One-off analyst logic | Sigma source plus generated KQL and Splunk SPL examples |
+### 1. Workspace Overview & Detection Validation Snapshot
+Provides a high-level view of rule validation health, telemetry match counts, MITRE ATT&CK coverage posture, and summary counts for hunts, incident reports, tuning cases, and IOCs.
 
-## Verified results
+![Cyberion ThreatShield Overview](assets/01-overview.png)
 
-| Measure | Result |
-| --- | ---: |
-| Sigma detections validated | **17 / 17** |
-| Empirically confirmed rules | **15** |
-| Correlation detections | **3** |
-| ATT&CK techniques assessed | **21 across 11 tactics** |
-| Coverage outcome | **1 Covered · 12 Partial · 8 Not Covered** |
-| Threat hunts / incident cases | **2 / 2** |
-| Response playbooks | **4** |
-| IOC watchlist entries | **22** |
-| False-positive tuning passes | **3** |
-| Product requirements | **85 / 85 mandatory, 3 / 3 optional** |
-| Repository security controls | **9 / 9 passing** |
+### 2. MITRE ATT&CK Coverage Matrix
+Maps **21 assessed ATT&CK techniques** (`coverage/matrix-v2.md`) by coverage status (`Covered`, `Partially Covered`, `Not Covered`), associated tactics, supporting rule IDs, and severity levels—clearly distinguishing between a passing rule check and full technique coverage.
 
-These results are intentionally conservative. A passing rule test proves the
-declared test case; it does not guarantee universal detection in production.
+![MITRE ATT&CK Coverage Matrix](assets/02-attack-coverage.png)
 
-## Engineering workflow
+### 3. Detection Rule Test Results
+Documents rule-level validation and test outcomes across correlation rules (`CT-C01`, `CT-C02`, `CT-C03` under `rules/correlation/`) and single-event Windows rules (`CT-001` through `CT-014` under `rules/windows/`), mapped to ATT&CK techniques and severity ratings (`critical`, `high`, `medium`).
 
-```mermaid
-flowchart LR
-  A[Pinned public telemetry] --> B[SHA-256 verification]
-  B --> C[Normalization and traceability]
-  C --> D[Sigma replay harness]
-  D --> E[Benign comparison and tuning]
-  D --> F[ATT&CK coverage assessment]
-  F --> G[Hunts and incidents]
-  G --> H[Playbooks and executive reporting]
-  E --> H
-```
+![Detection Rule Test Results](assets/03-detection-rules.png)
 
-## Dashboard evidence
+### 4. Threat Hunts & Incident Investigations
+Captures hypothesis-driven hunting outcomes (`HUNT-001` and `HUNT-002`) and confirmed **True Positive** incident investigations (`INC-001` and `INC-002`) with mapped ATT&CK techniques such as `T1543.003`, `T1569.002`, `T1059.001`, `T1059.003`, `T1218.005`, `T1059.005`, `T1518.001`, and `T1033`.
 
-| ATT&CK coverage | Detection validation |
-| --- | --- |
-| ![ATT&CK coverage dashboard](docs/screenshots/02-attack-coverage.png) | ![Detection rules dashboard](docs/screenshots/03-detection-rules.png) |
+![Threat Hunts and Incident Cases](assets/04-hunts-incidents.png)
 
-| Hunts and incidents | Tuning and IOC research |
-| --- | --- |
-| ![Threat hunts and incidents](docs/screenshots/04-hunts-incidents.png) | ![Tuning and IOC evidence](docs/screenshots/05-tuning-iocs.png) |
+### 5. Rule Tuning & IOC Inventory
+Compares `before_matches`, `before_benign`, and `before_attack` against post-tuning counts (`after_matches`, `after_benign`, `after_attack`) for `CT-012`, `CT-013`, and `CT-014`, and breaks down the **22 IOC records** by indicator type.
 
-## Quick start on Windows
+![Rule Tuning and IOC Inventory](assets/05-tuning-iocs.png)
 
-Prerequisites: Windows 10/11, Python 3.12, Git and an internet connection for the
-first dependency and public-dataset download.
+### 6. Dashboard Scope, Limitations & Launch Workflow
+Outlines the read-only artifact sources (`detections/test-results.csv`, `detections/tuning-results.csv`, `coverage/matrix-v2.md`, `hunts/HUNT-*.md`, `incidents/INC-*.md`, and `ioc/watchlist.csv`), analytical boundaries, and local startup steps.
+
+![About This Dashboard and Limitations](assets/06-about-limitations.png)
+
+---
+
+## Repository Structure
+
+* `coverage/matrix-v2.md` — MITRE ATT&CK coverage assessment across 21 techniques
+* `detections/test-results.csv` — Sigma rule validation and test results (`CT-*` and `CT-C*`)
+* `detections/tuning-results.csv` — Before/after false-positive tuning metrics and trade-offs
+* `hunts/HUNT-*.md` — Threat hunting hypotheses, methods, findings, and conclusions
+* `incidents/INC-*.md` — Incident investigation reports and True Positive classifications
+* `ioc/watchlist.csv` — IOC inventory summary and operational usage metadata
+* `dashboard/app.py` — Optional local, read-only Streamlit dashboard for inspecting static artifacts
+
+---
+
+## Running the Local Read-Only Dashboard
+
+From the project root directory in your virtual environment:
 
 ```powershell
-git clone https://github.com/samuelroyx/Cyberion-ThreatShield.git
-Set-Location Cyberion-ThreatShield
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.lock.txt
-
-# Acquire only the two pinned public samples and verify their integrity.
-.\.venv\Scripts\python.exe scripts\bootstrap_datasets.py
-.\.venv\Scripts\python.exe scripts\inventory_dataset.py DS001 cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json
-.\.venv\Scripts\python.exe scripts\inventory_dataset.py DS002 empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json
-.\.venv\Scripts\python.exe scripts\check_capture.py
-.\.venv\Scripts\python.exe scripts\normalize_dataset.py DS001 DS002
-
-# Re-run the recorded validation and security controls.
-.\.venv\Scripts\python.exe scripts\test_all.py
-.\.venv\Scripts\python.exe scripts\prd_compliance.py
-.\.venv\Scripts\python.exe scripts\security_review.py
-
-# Open the interactive evidence dashboard.
 .\.venv\Scripts\python.exe -m streamlit run dashboard\app.py
-```
-
-For clean-device instructions, expected outputs and troubleshooting, use the
-[setup and run guide](docs/Cyberion-ThreatShield-Setup-and-Run-Guide.docx).
-
-## Repository map
-
-```text
-rules/          Sigma rules and correlation logic
-scripts/        acquisition, normalization, tests, coverage and security checks
-detections/     generated validation and tuning results; KQL and SPL examples
-coverage/       ATT&CK assessment, matrix and Navigator layer
-hunts/          hypothesis-driven investigations, including negative findings
-incidents/      evidence-backed case reconstructions
-playbooks/      analyst response procedures
-ioc/            source-traced watchlist
-dashboard/      read-only Streamlit evidence explorer
-reports/        executive, technical and final-status reporting
-docs/           provenance, methodology, data contracts and setup guide
-```
-
-## Integrity and responsible use
-
-- Raw telemetry is immutable and excluded from Git; processing fails on a
-  digest or size mismatch.
-- `scripts/bootstrap_datasets.py` accepts only the pinned OTRF download host,
-  rejects redirects and validates both archives before use.
-- Secrets, local environment files, private keys, raw data and processed data
-  are ignored by default.
-- Research telemetry contains public lab identifiers and adversary tradecraft.
-  Do not treat it as live production intelligence.
-- This is a defensive research and portfolio project, not a production SIEM or
-  an assurance that every attack will be detected.
-
-See [SECURITY.md](SECURITY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-and [docs/methodology.md](docs/methodology.md) for the detailed threat model,
-provenance and evidence rules.
-
-## Selected deliverables
-
-- [Executive summary](reports/executive-summary.md)
-- [Final technical report](reports/final-technical-report.md)
-- [ATT&CK coverage matrix](coverage/matrix-v2.md)
-- [Detection rule contract](docs/rules.md)
-- [Threat hunts](hunts/)
-- [Incident case reports](incidents/)
-- [Response playbooks](playbooks/)
