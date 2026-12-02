@@ -1,0 +1,2 @@
+# Cyberion-ThreatShield-Detection-Engineering-Threat-Hunting-Platform
+Cyberion ThreatShield strengthens SOC capabilities via detection engineering and threat hunting, analyzing real logs, building MITRE ATT&amp;CK-mapped Sigma rules, running hypothesis-driven hunts, investigating incidents, authoring playbooks, and assessing coverage to create an evidence-based detection library and repeatable response workflow.
