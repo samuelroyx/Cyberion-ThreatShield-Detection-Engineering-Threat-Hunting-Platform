@@ -1,6 +1,14 @@
-# Cyberion ThreatShield (`CDL-DET-V2`)
+# Cyberion ThreatShield: Detection Engineering & Threat Hunting Platform
 
-A detection engineering, MITRE ATT&CK coverage assessment, threat hunting, rule tuning, IOC tracking, and incident investigation portfolio built for the **Cyberion Defense Labs** engagement (`CDL-DET-V2`). Rather than operating as a live SIEM or automated response platform, this repository focuses on evidence-backed detection content, analytical rigor, reproducible validation outputs, and a local read-only Streamlit review layer over static project artifacts.
+**Author:** Samuel Roy X
+
+A detection engineering, MITRE ATT&CK coverage assessment, threat hunting, rule tuning, IOC tracking, and incident investigation portfolio built for the **Cyberion Defense Labs** engagement. Rather than operating as a live SIEM or automated response platform, this repository focuses on evidence-backed detection content, analytical rigor, reproducible validation notebooks, and a local read-only Streamlit review layer over static project artifacts.
+
+---
+
+## Architecture & Workflow
+
+![Cyberion ThreatShield Architecture Diagram](Architecture%20Diagram.png)
 
 ---
 
@@ -20,44 +28,44 @@ A detection engineering, MITRE ATT&CK coverage assessment, threat hunting, rule 
 ### 1. Workspace Overview & Detection Validation Snapshot
 Provides a high-level view of rule validation health, telemetry match counts, MITRE ATT&CK coverage posture, and summary counts for hunts, incident reports, tuning cases, and IOCs.
 
-![Cyberion ThreatShield Overview](assets/01-overview.png)
+![Cyberion ThreatShield Overview](01-overview.png)
 
 ### 2. MITRE ATT&CK Coverage Matrix
 Maps **21 assessed ATT&CK techniques** (`coverage/matrix-v2.md`) by coverage status (`Covered`, `Partially Covered`, `Not Covered`), associated tactics, supporting rule IDs, and severity levels—clearly distinguishing between a passing rule check and full technique coverage.
 
-![MITRE ATT&CK Coverage Matrix](assets/02-attack-coverage.png)
+![MITRE ATT&CK Coverage Matrix](02-attack-coverage.png)
 
 ### 3. Detection Rule Test Results
-Documents rule-level validation and test outcomes across correlation rules (`CT-C01`, `CT-C02`, `CT-C03` under `rules/correlation/`) and single-event Windows rules (`CT-001` through `CT-014` under `rules/windows/`), mapped to ATT&CK techniques and severity ratings (`critical`, `high`, `medium`).
+Documents rule-level validation and test outcomes across correlation rules (`CT-C01`, `CT-C02`, `CT-C03`) and single-event Windows rules (`CT-001` through `CT-014`), mapped to ATT&CK techniques and severity ratings (`critical`, `high`, `medium`).
 
-![Detection Rule Test Results](assets/03-detection-rules.png)
+![Detection Rule Test Results](03-detection-rules.png)
 
 ### 4. Threat Hunts & Incident Investigations
 Captures hypothesis-driven hunting outcomes (`HUNT-001` and `HUNT-002`) and confirmed **True Positive** incident investigations (`INC-001` and `INC-002`) with mapped ATT&CK techniques such as `T1543.003`, `T1569.002`, `T1059.001`, `T1059.003`, `T1218.005`, `T1059.005`, `T1518.001`, and `T1033`.
 
-![Threat Hunts and Incident Cases](assets/04-hunts-incidents.png)
+![Threat Hunts and Incident Cases](04-hunts-incidents.png)
 
 ### 5. Rule Tuning & IOC Inventory
 Compares `before_matches`, `before_benign`, and `before_attack` against post-tuning counts (`after_matches`, `after_benign`, `after_attack`) for `CT-012`, `CT-013`, and `CT-014`, and breaks down the **22 IOC records** by indicator type.
 
-![Rule Tuning and IOC Inventory](assets/05-tuning-iocs.png)
+![Rule Tuning and IOC Inventory](05-tuning-iocs.png)
 
 ### 6. Dashboard Scope, Limitations & Launch Workflow
 Outlines the read-only artifact sources (`detections/test-results.csv`, `detections/tuning-results.csv`, `coverage/matrix-v2.md`, `hunts/HUNT-*.md`, `incidents/INC-*.md`, and `ioc/watchlist.csv`), analytical boundaries, and local startup steps.
 
-![About This Dashboard and Limitations](assets/06-about-limitations.png)
+![About This Dashboard and Limitations](06-about-limitations.png)
 
 ---
 
-## Repository Structure
+## Repository Contents
 
-* `coverage/matrix-v2.md` — MITRE ATT&CK coverage assessment across 21 techniques
-* `detections/test-results.csv` — Sigma rule validation and test results (`CT-*` and `CT-C*`)
-* `detections/tuning-results.csv` — Before/after false-positive tuning metrics and trade-offs
-* `hunts/HUNT-*.md` — Threat hunting hypotheses, methods, findings, and conclusions
-* `incidents/INC-*.md` — Incident investigation reports and True Positive classifications
-* `ioc/watchlist.csv` — IOC inventory summary and operational usage metadata
-* `dashboard/app.py` — Optional local, read-only Streamlit dashboard for inspecting static artifacts
+* `01_data_familiarization.ipynb` — Telemetry schema inspection and log field profiling
+* `02_dataset_profiling.ipynb` — Baseline statistical and behavioral profiling across log sources
+* `03_detection_validation.ipynb` — Sigma rule syntax verification and positive/benign match validation
+* `04_threat_hunting_analysis.ipynb` — Hypothesis-driven threat hunting queries and anomaly analysis
+* `05_incident_reconstruction.ipynb` — Timeline reconstruction and root-cause analysis for confirmed cases
+* `app.py` — Local, read-only Streamlit dashboard for inspecting static detection and hunting artifacts
+* `PROJECT_REQUIREMENTS.csv` — Engagement scope, deliverables, and evaluation tracking checklist
 
 ---
 
@@ -66,4 +74,4 @@ Outlines the read-only artifact sources (`detections/test-results.csv`, `detecti
 From the project root directory in your virtual environment:
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run dashboard\app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
